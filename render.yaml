@@ -1,0 +1,13 @@
+services:
+  - type: web
+    name: ajaia-docs
+    runtime: docker
+    plan: starter # paid: a persistent disk is not available on the free plan
+    healthCheckPath: /api/health
+    envVars:
+      - key: PORT
+        value: "3000"
+    disk:
+      name: data
+      mountPath: /data
+      sizeGB: 1

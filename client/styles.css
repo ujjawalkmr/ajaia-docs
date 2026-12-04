@@ -1,0 +1,66 @@
+:root { --ink: #1c2430; --muted: #667085; --line: #dde1e8; --bg: #f4f5f7; --accent: #2457d6; --danger: #b42318; }
+* { box-sizing: border-box; }
+body { margin: 0; font: 15px/1.5 system-ui, -apple-system, "Segoe UI", sans-serif; color: var(--ink); background: var(--bg); }
+a { color: var(--accent); text-decoration: none; }
+button, input, select { font: inherit; color: inherit; }
+button { padding: 6px 12px; border: 1px solid var(--line); border-radius: 6px; background: #fff; cursor: pointer; }
+button:hover:not(:disabled) { border-color: var(--accent); }
+button:disabled { opacity: .5; cursor: default; }
+button.primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+button.link { border: 0; background: none; padding: 4px; }
+.danger { color: var(--danger); }
+input, select { padding: 6px 10px; border: 1px solid var(--line); border-radius: 6px; background: #fff; }
+.muted { color: var(--muted); }
+.small { font-size: 13px; }
+.center { text-align: center; margin-top: 20vh; }
+.error { color: var(--danger); }
+.spacer { flex: 1; }
+
+.login { max-width: 360px; margin: 12vh auto; padding: 0 16px; }
+.account { display: flex; flex-direction: column; align-items: flex-start; width: 100%; margin-bottom: 8px; padding: 10px 14px; }
+
+.bar { display: flex; align-items: center; flex-wrap: wrap; gap: 12px; padding: 10px 16px; background: #fff; border-bottom: 1px solid var(--line); }
+.sticky { position: sticky; top: 0; z-index: 1; }
+.title { font-weight: 600; min-width: 0; width: 320px; max-width: 100%; border-color: transparent; }
+.title:hover:not([readonly]), .title:focus { border-color: var(--line); }
+.status { font-size: 13px; color: var(--muted); }
+.status.error, .status.conflict { color: var(--danger); }
+
+.toolbar { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; padding: 6px 16px; background: #fafbfc; border-bottom: 1px solid var(--line); }
+.group { display: flex; gap: 4px; }
+.toolbar button { min-width: 34px; padding: 4px 9px; }
+.toolbar button[aria-pressed="true"] { background: #e4ecfd; border-color: var(--accent); }
+.bold { font-weight: 700; }
+.italic { font-style: italic; }
+.underline { text-decoration: underline; }
+
+.page { max-width: 816px; margin: 24px auto; padding: 0 16px; }
+.actions { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-bottom: 12px; }
+h2 { font-size: 16px; margin: 24px 0 8px; }
+.documents, .people { list-style: none; margin: 0; padding: 0; }
+.documents li { display: flex; align-items: center; gap: 12px; padding: 10px 14px; margin-bottom: 8px; background: #fff; border: 1px solid var(--line); border-radius: 8px; }
+.documents a { display: flex; flex: 1; flex-direction: column; min-width: 0; color: var(--ink); overflow-wrap: anywhere; }
+.badge { font-size: 12px; padding: 2px 8px; border-radius: 99px; background: #eef0f4; white-space: nowrap; }
+.badge.owner { background: #e4ecfd; color: #1b43a8; }
+.badge.editor { background: #e3f5e9; color: #146c36; }
+.badge.viewer { background: #fdf0d5; color: #8a5300; }
+
+.notice { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; padding: 8px 12px; background: #e4ecfd; border-radius: 6px; }
+.notice.warning { background: #fdf0d5; }
+.sheet { min-height: 70vh; padding: 56px 64px; background: #fff; border: 1px solid var(--line); box-shadow: 0 1px 4px rgba(0,0,0,.06); overflow-wrap: anywhere; outline: none; }
+.sheet:focus-visible { border-color: var(--accent); }
+.sheet p { margin: 0 0 10px; }
+.sheet h1 { font-size: 28px; line-height: 1.25; margin: 20px 0 10px; }
+.sheet h2 { font-size: 22px; margin: 18px 0 8px; }
+.sheet h3 { font-size: 18px; margin: 16px 0 6px; }
+.sheet > :first-child { margin-top: 0; }
+.sheet blockquote { margin: 0 0 10px; padding-left: 12px; border-left: 3px solid var(--line); color: var(--muted); }
+
+dialog { width: min(520px, calc(100vw - 32px)); border: 1px solid var(--line); border-radius: 10px; padding: 20px; }
+dialog::backdrop { background: rgba(16, 24, 40, .4); }
+dialog h2 { margin-top: 0; }
+dialog form { display: flex; flex-wrap: wrap; gap: 8px; }
+dialog form input { flex: 1; min-width: 180px; }
+.people li { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 6px 0; }
+.people { margin: 12px 0; }
+@media (max-width: 600px) { .sheet { padding: 24px 18px; } }
